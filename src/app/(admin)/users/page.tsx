@@ -100,11 +100,11 @@ export default function UsersPage() {
                   <thead className="bg-muted/40 border-b">
                     <tr>
                       <th className="px-4 py-3 text-left font-medium text-muted-foreground">User</th>
-                      <th className="px-4 py-3 text-left font-medium text-muted-foreground">Phone</th>
+                      <th className="px-4 py-3 text-left font-medium text-muted-foreground">Phone number</th>
                       <th className="px-4 py-3 text-left font-medium text-muted-foreground">Role</th>
-                      <th className="px-4 py-3 text-left font-medium text-muted-foreground">Status</th>
-                      <th className="px-4 py-3 text-left font-medium text-muted-foreground">Email</th>
-                      <th className="px-4 py-3 text-left font-medium text-muted-foreground">Phone</th>
+                      <th className="px-4 py-3 text-left font-medium text-muted-foreground">Account status</th>
+                      <th className="px-4 py-3 text-left font-medium text-muted-foreground">Email verification</th>
+                      <th className="px-4 py-3 text-left font-medium text-muted-foreground">Phone verification</th>
                       <th className="px-4 py-3 text-left font-medium text-muted-foreground">Joined</th>
                       <th className="px-4 py-3 text-right font-medium text-muted-foreground">Actions</th>
                     </tr>

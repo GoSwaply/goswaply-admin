@@ -4,35 +4,35 @@
 
 @layer base {
   :root {
-    --background: 220 20% 97%;
-    --foreground: 220 15% 12%;
+    --background: 220 24% 97%;
+    --foreground: 222 24% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 15% 12%;
+    --card-foreground: 222 24% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 15% 12%;
+    --popover-foreground: 222 24% 12%;
 
     --primary: 221 83% 53%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 14% 92%;
-    --secondary-foreground: 220 15% 25%;
+    --secondary: 220 20% 93%;
+    --secondary-foreground: 222 20% 24%;
 
-    --muted: 220 14% 94%;
-    --muted-foreground: 220 10% 46%;
+    --muted: 220 20% 94%;
+    --muted-foreground: 220 11% 44%;
 
-    --accent: 220 14% 90%;
-    --accent-foreground: 220 15% 20%;
+    --accent: 220 22% 92%;
+    --accent-foreground: 222 22% 18%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 13% 88%;
-    --input: 220 13% 88%;
+    --border: 220 18% 88%;
+    --input: 220 18% 86%;
     --ring: 221 83% 53%;
 
-    --radius: 0.625rem;
+    --radius: 0.75rem;
 
     /* Sidebar */
     --sidebar-background: 222 47% 11%;
@@ -105,6 +105,29 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-semibold tracking-tight;
   }
+
+  table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  thead th {
+    background: hsl(var(--muted) / 0.58);
+    color: hsl(var(--muted-foreground));
+    font-size: 0.68rem;
+    font-weight: 650;
+    letter-spacing: 0.075em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  tbody tr {
+    transition: background-color 140ms ease;
+  }
+
+  tbody tr:hover {
+    background-color: hsl(var(--muted) / 0.42);
+  }
 }
 
 @layer utilities {
@@ -123,5 +146,15 @@
 
   .log-line {
     @apply font-mono text-xs leading-relaxed;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: hsl(var(--muted-foreground) / 0.28);
   }
 }

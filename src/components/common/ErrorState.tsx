@@ -10,11 +10,13 @@ interface ErrorStateProps {
 
 export function ErrorState({ error, onRetry, title = "Failed to load" }: ErrorStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 py-16 text-center">
-      <AlertCircle className="h-8 w-8 text-destructive" />
+    <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-destructive/20 bg-destructive/[0.035] px-6 py-12 text-center">
+      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-destructive/10 text-destructive">
+        <AlertCircle className="h-5 w-5" />
+      </div>
       <div>
-        <p className="font-medium text-sm">{title}</p>
-        <p className="mt-1 text-xs text-muted-foreground max-w-sm">{getErrorMessage(error)}</p>
+        <p className="text-sm font-semibold">{title}</p>
+        <p className="mt-1 max-w-sm text-xs leading-5 text-muted-foreground">{getErrorMessage(error)}</p>
       </div>
       {onRetry && (
         <Button size="sm" variant="outline" onClick={onRetry}>

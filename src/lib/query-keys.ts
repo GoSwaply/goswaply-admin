@@ -1,5 +1,6 @@
 export const QueryKeys = {
   overview: () => ["overview"] as const,
+  dashboardAnalytics: (days: number) => ["dashboardAnalytics", days] as const,
 
   users: (params?: object) => ["users", params] as const,
   user: (id: string) => ["user", id] as const,

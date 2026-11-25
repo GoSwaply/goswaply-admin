@@ -1,6 +1,7 @@
 import { get, getBlob, post, patch, put, del } from "./client";
 import type {
   DashboardOverview,
+  DashboardAnalytics,
   UserListItem,
   UserProfile,
   FeatureLock,
@@ -59,6 +60,8 @@ function qs(params: Record<string, string | number | boolean | undefined>) {
 export const adminApi = {
   // Dashboard
   overview: () => get<DashboardOverview>(`${B}/overview`),
+  dashboardAnalytics: (days: 7 | 30 | 90) =>
+    get<DashboardAnalytics>(`${B}/overview/analytics${qs({ days })}`),
 
   // Users
   listUsers: (params: { page?: number; limit?: number; search?: string; role?: string; isActive?: boolean }) =>

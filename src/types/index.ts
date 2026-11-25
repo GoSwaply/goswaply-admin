@@ -102,6 +102,7 @@ export type {
 export type { GatewayStatus, GatewayHealth, WebhookEventStatus, WebhookEvent } from "./integrations";
 export type { LogSource, LogFilters, LogTailResult, LogEntry } from "./logs";
 export type { Paginated, PaginationParams } from "./pagination";
+export type { DashboardAnalytics, DashboardAnalyticsPoint } from "./dashboard";
 
 export interface DashboardOverview {
   totalUsers: number;

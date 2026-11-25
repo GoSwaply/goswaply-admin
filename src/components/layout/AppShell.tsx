@@ -10,9 +10,13 @@ import { useIdleTimeout } from "@/hooks/use-idle-timeout";
 import { useAuthStore } from "@/stores/auth-store";
 import { authApi } from "@/lib/api/auth-api";
 import { useRouter } from "next/navigation";
-import { toast } from "sonner";
 import { useState } from "react";
 import { ConfirmActionDialog } from "@/components/common/ConfirmActionDialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -24,6 +28,7 @@ export function AppShell({ children, title }: AppShellProps) {
   const { clearAuth, isAuthenticated } = useAuthStore();
   const router = useRouter();
   const [showIdleWarning, setShowIdleWarning] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   useIdleTimeout({
     enabled: isAuthenticated,
@@ -38,11 +43,11 @@ export function AppShell({ children, title }: AppShellProps) {
 
   return (
     <TooltipProvider delayDuration={300}>
-      <div className="flex h-screen overflow-hidden bg-background">
+      <div className="flex h-screen min-h-[480px] overflow-hidden bg-background">
         {/* Sidebar */}
         <div
           className={cn(
-            "hidden md:flex flex-col transition-all duration-200 ease-in-out shrink-0",
+            "hidden shrink-0 flex-col transition-all duration-200 ease-in-out lg:flex",
             sidebarOpen ? "w-56" : "w-14"
           )}
         >
@@ -50,18 +55,31 @@ export function AppShell({ children, title }: AppShellProps) {
         </div>
 
         {/* Main */}
-        <div className="flex flex-1 flex-col overflow-hidden">
-          <Topbar title={title} />
-          <main className="flex-1 overflow-y-auto">
-            <div className="container-fluid max-w-screen-2xl mx-auto p-6">
+        <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+          <Topbar
+            title={title}
+            onOpenMobileNav={() => setMobileNavOpen(true)}
+          />
+          <main className="min-h-0 flex-1 overflow-y-auto">
+            <div className="mx-auto w-full max-w-[1680px] px-4 py-5 sm:px-6 sm:py-7 xl:px-8">
               {children}
             </div>
           </main>
-          <footer className="border-t bg-card/50 px-6 py-2 text-center">
+          <footer className="shrink-0 border-t border-border/70 bg-card/60 px-4 py-2 text-center sm:px-6">
             <p className="text-[10px] text-muted-foreground">{PRIVACY_FOOTER}</p>
           </footer>
         </div>
       </div>
+
+      <Dialog open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
+        <DialogContent className="left-0 top-0 h-[100dvh] w-[min(20rem,88vw)] max-w-none translate-x-0 translate-y-0 gap-0 rounded-none border-0 p-0 sm:rounded-none">
+          <DialogTitle className="sr-only">Admin navigation</DialogTitle>
+          <Sidebar
+            collapsed={false}
+            onNavigate={() => setMobileNavOpen(false)}
+          />
+        </DialogContent>
+      </Dialog>
 
       {/* Idle session warning */}
       <ConfirmActionDialog
