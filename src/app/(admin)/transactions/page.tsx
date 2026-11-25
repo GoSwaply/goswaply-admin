@@ -56,10 +56,14 @@ export default function TransactionsPage() {
           <SelectContent>
             <SelectItem value="all">All Types</SelectItem>
             <SelectItem value="VAS_PAYMENT">VAS Payment</SelectItem>
-            <SelectItem value="WALLET_FUNDING">Wallet Funding</SelectItem>
+            <SelectItem value="FUNDING">Wallet Funding / Refund</SelectItem>
             <SelectItem value="WITHDRAWAL">Withdrawal</SelectItem>
-            <SelectItem value="CRYPTO_SELL">Crypto Sell</SelectItem>
-            <SelectItem value="GIFT_CARD_SELL">Gift Card Sell</SelectItem>
+            <SelectItem value="FLIGHT_BOOKING">Flight Booking</SelectItem>
+            <SelectItem value="CRYPTO_PAYOUT">Crypto Payout</SelectItem>
+            <SelectItem value="GIFTCARD_PAYOUT">Gift Card Sale Payout</SelectItem>
+            <SelectItem value="GIFTCARD_PURCHASE">Gift Card Purchase</SelectItem>
+            <SelectItem value="GIFTCARD_WITHDRAWAL">Gift Card Withdrawal</SelectItem>
+            <SelectItem value="REFERRAL_BONUS">Referral Reward</SelectItem>
           </SelectContent>
         </Select>
       </FilterBar>

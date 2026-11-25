@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Plus, Pencil, Ban, Gift } from "lucide-react";
+import { Plus, Pencil, Ban } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { adminApi } from "@/lib/api/admin-api";
@@ -72,6 +72,7 @@ const EMPTY_RATE: GiftCardRateFormInput = {
   minAmount: 25,
   maxAmount: 500,
   ratePerUnit: 0,
+  buyRatePerUnit: 0,
   active: true,
 };
 
@@ -240,6 +241,7 @@ export default function GiftCardRatesPage() {
       minAmount: Number(rate.minAmount),
       maxAmount: Number(rate.maxAmount),
       ratePerUnit: Number(rate.ratePerUnit),
+      buyRatePerUnit: Number(rate.buyRatePerUnit ?? 0),
       active: rate.active,
     });
     setRateDialog(true);
@@ -377,6 +379,9 @@ export default function GiftCardRatesPage() {
                           <th className="px-4 py-2.5 text-right font-medium text-muted-foreground">
                             Rate / {group.currency}
                           </th>
+                          <th className="px-4 py-2.5 text-right font-medium text-muted-foreground">
+                            Buy / {group.currency}
+                          </th>
                           <th className="px-4 py-2.5 text-left font-medium text-muted-foreground">Status</th>
                           <th className="px-4 py-2.5" />
                         </tr>
@@ -394,6 +399,11 @@ export default function GiftCardRatesPage() {
                             </td>
                             <td className="px-4 py-2.5 text-right tabular-nums font-medium">
                               {formatMoney(Number(rate.ratePerUnit))}
+                            </td>
+                            <td className="px-4 py-2.5 text-right tabular-nums font-medium">
+                              {Number(rate.buyRatePerUnit ?? 0) > 0
+                                ? formatMoney(Number(rate.buyRatePerUnit))
+                                : "Not offered"}
                             </td>
                             <td className="px-4 py-2.5">
                               <Badge variant={rate.active ? "default" : "outline"} className="text-[10px]">
@@ -488,6 +498,18 @@ export default function GiftCardRatesPage() {
                 {brandForm.formState.errors.iconUrl && (
                   <p className="text-xs text-destructive">{brandForm.formState.errors.iconUrl.message}</p>
                 )}
+              </div>
+              <div className="space-y-1.5 col-span-2">
+                <Label>Customer buy price (₦ per {currency})</Label>
+                <Input
+                  type="number"
+                  step="0.01"
+                  min={0}
+                  {...rateForm.register("buyRatePerUnit", { valueAsNumber: true })}
+                />
+                <p className="text-[11px] text-muted-foreground">
+                  Set 0 to disable buying this option. Active buy rates appear in the web and mobile Gift Cards sections.
+                </p>
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="brand-order">Order</Label>

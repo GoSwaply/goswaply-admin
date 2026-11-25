@@ -1,13 +1,15 @@
 export type TransactionStatus = "SUCCESS" | "PENDING" | "FAILED" | "REVERSED";
 export type TransactionType =
-  | "WALLET_FUNDING"
+  | "FUNDING"
+  | "TRANSFER"
   | "WITHDRAWAL"
   | "VAS_PAYMENT"
-  | "CRYPTO_SELL"
-  | "GIFT_CARD_SELL"
-  | "TRANSFER"
-  | "FEE"
-  | "REVERSAL";
+  | "FLIGHT_BOOKING"
+  | "CRYPTO_PAYOUT"
+  | "GIFTCARD_PAYOUT"
+  | "GIFTCARD_PURCHASE"
+  | "GIFTCARD_WITHDRAWAL"
+  | "REFERRAL_BONUS";
 
 export interface Transaction {
   id: string;

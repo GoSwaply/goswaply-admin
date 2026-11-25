@@ -50,6 +50,7 @@ export const giftCardRateSchema = z
     minAmount: z.number().min(0, "Cannot be negative"),
     maxAmount: z.number().positive("Must be greater than zero"),
     ratePerUnit: z.number().positive("The rate must be greater than zero"),
+    buyRatePerUnit: z.number().min(0).optional(),
     active: z.boolean(),
   })
   .refine((v) => v.minAmount <= v.maxAmount, {

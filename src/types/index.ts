@@ -25,6 +25,40 @@ export type {
   GiftCardRiskFlag,
 } from "./exchange";
 export type { KycStatus, KycLevel, KycSubmission } from "./kyc";
+export interface GiftCardBuyOrder {
+  id: string;
+  userId: string;
+  brand: string;
+  currency: string;
+  cardAmount: number;
+  totalNaira: number;
+  reference: string;
+  status: "PENDING" | "PROCESSING" | "COMPLETED" | "REJECTED";
+  fulfillmentNote: string | null;
+  user: { email?: string; firstName?: string; lastName?: string };
+  createdAt: string;
+}
+
+export interface GiftCardWithdrawal {
+  id: string;
+  amount: number;
+  reference: string;
+  status: "PENDING" | "PAID" | "REJECTED";
+  account: { accountName: string; accountNumber: string; bankName: string };
+  user: { email?: string; firstName?: string; lastName?: string };
+  createdAt: string;
+}
+
+export interface ReferralProgramConfig {
+  enabled: boolean;
+  inviterRewardNaira: number;
+  inviteeRewardNaira: number;
+}
+
+export interface ReferralAdminResponse {
+  config: ReferralProgramConfig;
+  referrals: Array<Record<string, string | null>>;
+}
 export type {
   MarginConfig,
   VasMarginConfig,

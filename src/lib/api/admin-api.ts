@@ -14,6 +14,10 @@ import type {
   CryptoBuyPaymentAccount,
   CryptoReviewRequest,
   GiftCardSellRequest,
+  GiftCardBuyOrder,
+  GiftCardWithdrawal,
+  ReferralProgramConfig,
+  ReferralAdminResponse,
   KycSubmission,
   MarginConfig,
   GiftCardBrand,
@@ -112,6 +116,16 @@ export const adminApi = {
     post<GiftCardSellRequest>(`${B}/exchange/gift-card/${id}/reject`, body),
   /** The customer's card photo. Streamed by the API, never a public link. */
   giftCardImage: (id: string) => getBlob(`${B}/exchange/gift-card/${id}/image`),
+  giftCardBuyOrders: () => get<GiftCardBuyOrder[]>(`${B}/gift-cards/buy-orders`),
+  fulfillGiftCardBuy: (id: string, note: string) =>
+    post<GiftCardBuyOrder>(`${B}/gift-cards/buy-orders/${id}/fulfill`, { note }),
+  rejectGiftCardBuy: (id: string, reason: string) =>
+    post<GiftCardBuyOrder>(`${B}/gift-cards/buy-orders/${id}/reject`, { reason }),
+  giftCardWithdrawals: () => get<GiftCardWithdrawal[]>(`${B}/gift-cards/withdrawals`),
+  markGiftCardWithdrawalPaid: (id: string, reason?: string) =>
+    post<GiftCardWithdrawal>(`${B}/gift-cards/withdrawals/${id}/paid`, { reason }),
+  rejectGiftCardWithdrawal: (id: string, reason?: string) =>
+    post<GiftCardWithdrawal>(`${B}/gift-cards/withdrawals/${id}/reject`, { reason }),
 
   // KYC
   kycPending: (params?: { page?: number; limit?: number }) =>
@@ -168,6 +182,10 @@ export const adminApi = {
   getFlightReferral: () => get<FlightReferralConfig>(`${B}/config/flight-referral`),
   setFlightReferral: (body: Partial<FlightReferralConfig>) =>
     patch<FlightReferralConfig>(`${B}/config/flight-referral`, body),
+  getReferralConfig: () => get<ReferralProgramConfig>(`${B}/config/referrals`),
+  setReferralConfig: (body: Partial<ReferralProgramConfig>) =>
+    patch<ReferralProgramConfig>(`${B}/config/referrals`, body),
+  listReferrals: () => get<ReferralAdminResponse>(`${B}/referrals`),
 
   // Config – Fee Rules
   listFeeRules: () => get<FeeRule[]>(`${B}/config/fee-rules`),

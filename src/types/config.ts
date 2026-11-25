@@ -97,6 +97,7 @@ export interface GiftCardRate {
   maxAmount: string;
   /** Naira paid per unit of the card's currency. */
   ratePerUnit: string;
+  buyRatePerUnit: string | null;
   active: boolean;
 }
 
@@ -123,6 +124,7 @@ export interface GiftCardRateInput {
   minAmount: number;
   maxAmount: number;
   ratePerUnit: number;
+  buyRatePerUnit?: number | null;
   active: boolean;
 }
 
